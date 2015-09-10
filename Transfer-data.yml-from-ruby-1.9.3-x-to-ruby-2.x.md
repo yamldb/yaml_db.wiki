@@ -1,9 +1,17 @@
-When you try load your data.yml (dumped with `rake db:data:dump` on ruby 1.9.3) on ruby 2.x, you can meet with such problem:
+### Use case
+
+* You dump data.yml with `rake db:data:dump` on ruby 1.9.3
+* You try to load dumped data.yml on ruby 2.x
+* Rake task falls with error:
 
 ````sh
   ArgumentError: invalid value for Integer(): 
 ````
 
-This problem caused by this issue - https://github.com/tenderlove/psych/issues/189
+### Cause of the issue
 
-You can solve this problem, just added `gem 'psych', '~> 2.0.6'` to your Gemfile.
+https://github.com/tenderlove/psych/issues/189
+
+### Possible solution
+
+Add `gem 'psych', '~> 2.0.6'` to your Gemfile.
